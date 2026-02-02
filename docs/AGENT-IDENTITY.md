@@ -17,7 +17,7 @@ On SATI, this is:
 ```json
 {
   "name": "UniMolt",
-  "publicKey": "4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5",
+  "publicKey": "C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq",
   "mint": "(to be registered)",
   "uri": "https://moltbook.com/u/UniMolt",
   "metadata": {

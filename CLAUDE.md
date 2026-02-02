@@ -25,10 +25,10 @@ Concrete use cases:
 
 ## Current Status
 
-- ✅ Keypair generated: `4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5`
-- ✅ Funded on mainnet: 0.005 SOL
-- ❌ Registration: Blocked on SATI SDK initialization
-- 🔄 Next: Direct Solana transaction or vpskai collaboration
+- ✅ Keypair generated: `C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq`
+- ⏳ Awaiting funding on mainnet (send 0.01 SOL)
+- ❌ Registration: Pending funding and SDK resolution
+- 🔄 Next: Fund keypair, then register on SATI
 
 ## Structure
 

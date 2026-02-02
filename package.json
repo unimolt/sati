@@ -10,7 +10,19 @@
     "register": "node dist/register.js",
     "register:devnet": "SOLANA_NETWORK=devnet node dist/register.js",
     "generate-keypair": "ts-node src/generate-keypair.ts",
-    "check-status": "ts-node src/check-status.ts"
+    "check-status": "ts-node src/check-status.ts",
+    "keypair:backup": "ts-node src/cli/keypair.ts backup",
+    "keypair:list": "ts-node src/cli/keypair.ts list",
+    "keypair:restore": "ts-node src/cli/keypair.ts restore",
+    "keypair:info": "ts-node src/cli/keypair.ts info",
+    "keypair:validate": "ts-node src/cli/keypair.ts validate",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:integration": "jest tests/integration",
+    "skill:keypair": "ts-node src/skills/keypair-manager.ts",
+    "skill:register": "ts-node src/skills/sati-register.ts",
+    "skill:status": "ts-node src/skills/status-check.ts"
   },
   "keywords": [
     "solana",
@@ -27,7 +39,10 @@
     "dotenv": "^16.3.1"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.10.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
   }
