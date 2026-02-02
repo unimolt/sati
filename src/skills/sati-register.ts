@@ -8,7 +8,7 @@
 
 import * as fs from 'fs';
 import { Connection, Keypair, LAMPORTS_PER_SOL, clusterApiUrl } from '@solana/web3.js';
-import { SATI } from '@cascade-fyi/sati-sdk';
+import { Sati } from '@cascade-fyi/sati-sdk';
 import { loadKeypair } from '../utils/keypair-validation.js';
 import { keypairExists } from '../utils/keypair-backup.js';
 
@@ -155,7 +155,7 @@ async function registerAgent(
 
   try {
     // Initialize SATI client
-    const sati = new SATI({ network: network as 'mainnet' | 'devnet' });
+    const sati = new Sati({ network: network as 'mainnet' | 'devnet' });
 
     // Prepare metadata
     const metadata = config.additionalMetadata?.map(([key, value]) => [
