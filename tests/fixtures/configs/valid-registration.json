@@ -1,0 +1,10 @@
+{
+  "agentName": "TestAgent",
+  "description": "Test agent for comprehensive testing suite",
+  "uri": "https://example.com/test-agent",
+  "additionalMetadata": [
+    ["test", "true"],
+    ["environment", "testing"],
+    ["version", "1.0.0"]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "agentName": "MinimalAgent",
+  "description": "Minimal configuration for testing",
+  "uri": "https://example.com/minimal-agent"
+}

@@ -1,0 +1,13 @@
+{
+  "agentName": "FullFeaturedAgent",
+  "description": "Complete agent configuration with all possible fields for testing edge cases and full feature coverage",
+  "uri": "https://example.com/full-featured-agent",
+  "additionalMetadata": [
+    ["category", "testing"],
+    ["version", "2.0.0"],
+    ["solana", "solana:[publicKey]"],
+    ["github", "https://github.com/test/agent"],
+    ["twitter", "@testagent"],
+    ["website", "https://testagent.example.com"]
+  ]
+}
