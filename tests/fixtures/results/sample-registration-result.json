@@ -1,0 +1,9 @@
+{
+  "agentName": "SampleAgent",
+  "mint": "SampleMintAddress1234567890ABCDEFGHIJK",
+  "memberNumber": 123,
+  "publicKey": "SamplePublicKey9876543210ZYXWVUTSRQPO",
+  "network": "devnet",
+  "registeredAt": "2026-02-02T00:00:00.000Z",
+  "signature": "sample-transaction-signature-abcdef123456"
+}

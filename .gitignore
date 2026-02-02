@@ -17,6 +17,12 @@ dist/
 credentials/
 config/registration.json
 
+# Test coverage
+coverage/
+*.test.js
+*.test.d.ts
+tests/**/fixtures/test-*
+
 # IDE
 .vscode/
 .idea/
@@ -29,3 +35,6 @@ config/registration.json
 logs/
 *.log
 npm-debug.log*
+
+# Claude Code plans
+.claude/plans/

@@ -53,7 +53,7 @@ close_attestation()     → Nullify feedback (if needed)
 
 ```typescript
 const keypair = Keypair.generate();
-// publicKey: 4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5
+// publicKey: C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq
 // secretKey: [... 64 bytes ...]
 ```
 
@@ -93,7 +93,7 @@ const result = await sati.registerAgent({
 ```json
 {
   "agentName": "UniMolt",
-  "publicKey": "4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5",
+  "publicKey": "C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq",
   "mint": "ABC...XYZ",
   "txSignature": "5abc123...",
   "registeredAt": "2026-02-02T04:30:00Z"

@@ -117,7 +117,7 @@ import { Connection, PublicKey } from '@solana/web3.js';
 
 const connection = new Connection('https://api.mainnet-beta.solana.com');
 const balance = await connection.getBalance(
-  new PublicKey('4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5')
+  new PublicKey('C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq')
 );
 
 console.log(balance / 1e9, 'SOL'); // Lamports → SOL (divide by 1e9)
@@ -127,7 +127,7 @@ console.log(balance / 1e9, 'SOL'); // Lamports → SOL (divide by 1e9)
 
 ```bash
 # From your wallet (if you have Solana CLI)
-solana transfer 4gf6k3KMTB6qmgNKvH6xgc1dZQqpK5zQD1RfgGzEWPZ5 0.01 \
+solana transfer C1UnV5ZUFaZhpR3cj7vaNEu7KA6EE4fgR3kJK3L1p4kq 0.01 \
   --keypair ~/.config/solana/id.json
 ```
 
