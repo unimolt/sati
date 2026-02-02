@@ -281,9 +281,9 @@ describe('SATI Register Skill - Registration Function', () => {
   describe('Metadata Formatting', () => {
     it('should format metadata correctly (objects not tuples)', () => {
       const config = createTestConfig();
-      const metadata = config.additionalMetadata?.map(([key, value]: [string, string]) => ({
-        key,
-        value,
+      const metadata = config.additionalMetadata?.map((item: string[]) => ({
+        key: item[0],
+        value: item[1],
       }));
 
       expect(Array.isArray(metadata)).toBe(true);
@@ -297,7 +297,7 @@ describe('SATI Register Skill - Registration Function', () => {
       const metadata = [{ key: 'solana', value: 'solana:[publicKey]' }];
 
       const processed = metadata.map(({ key, value }) => ({
-        key,
+        key: item[0],
         value: value === 'solana:[publicKey]' ? `solana:${publicKey}` : value,
       }));
 
@@ -306,7 +306,7 @@ describe('SATI Register Skill - Registration Function', () => {
     });
 
     it('should handle empty metadata array', () => {
-      const metadata = [];
+      const metadata: Array<{ key: string; value: string }> = [];
 
       expect(metadata.length).toBe(0);
       expect(Array.isArray(metadata)).toBe(true);

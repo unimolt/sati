@@ -64,7 +64,7 @@ describe('Status Reporting Integration - Complete Status Report', () => {
       keypair: {
         exists: keypairExists(credentialsPath),
         valid: validateKeypairFile(credentialsPath).valid,
-        publicKey: getKeypairInfo(credentialsPath).publicKey,
+        publicKey: (await getKeypairInfo(credentialsPath).publicKey),
       },
       balance: {
         checked: true,
@@ -77,7 +77,7 @@ describe('Status Reporting Integration - Complete Status Report', () => {
         mint: JSON.parse(fs.readFileSync(resultPath, 'utf-8')).mint,
       },
       backups: {
-        count: listBackups(backupDir).length,
+        count: (await listBackups(backupDir).length),
       },
       config: {
         exists: fs.existsSync(configPath),

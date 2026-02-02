@@ -76,13 +76,14 @@ describe('Status Check Skill - Keypair Status', () => {
     cleanupTestFiles([tempDir, TEST_CREDENTIALS_PATH]);
   });
 
-  it('should validate keypair and return status', () => {
+  it('should validate keypair and return status', async () => {
     const credentialsPath = path.join(tempDir, 'keypair.json');
     writeTestFile(credentialsPath, JSON.stringify(testKeypair.data));
 
     const exists = keypairExists(credentialsPath);
     const validation = validateKeypairFile(credentialsPath);
-    const info = getKeypairInfo(credentialsPath);
+    const info = await getKeypairInfo(credentialsPath);
+    expect(info).not.toBeNull();
 
     const status = {
       exists,
@@ -109,11 +110,12 @@ describe('Status Check Skill - Keypair Status', () => {
     expect(validation.errors.length).toBeGreaterThan(0);
   });
 
-  it('should include public key in result', () => {
+  it('should include public key in result', async () => {
     const credentialsPath = path.join(tempDir, 'keypair.json');
     writeTestFile(credentialsPath, JSON.stringify(testKeypair.data));
 
-    const info = getKeypairInfo(credentialsPath);
+    const info = await getKeypairInfo(credentialsPath);
+    expect(info).not.toBeNull();
 
     expect(info).toHaveProperty('publicKey');
     expect(info.publicKey).toBeDefined();
@@ -258,30 +260,30 @@ describe('Status Check Skill - Backups Status', () => {
     cleanupTestFiles([tempDir]);
   });
 
-  it('should list backup files', () => {
+  it('should list backup files', async () => {
     writeTestFile(path.join(backupDir, 'backup1.json'), JSON.stringify({ test: 1 }));
     writeTestFile(path.join(backupDir, 'backup2.json'), JSON.stringify({ test: 2 }));
 
-    const backups = listBackups(backupDir);
+    const backups = await listBackups(backupDir);
 
     expect(backups.length).toBe(2);
   });
 
-  it('should count backups', () => {
+  it('should count backups', async () => {
     writeTestFile(path.join(backupDir, 'backup1.json'), JSON.stringify({ test: 1 }));
     writeTestFile(path.join(backupDir, 'backup2.json'), JSON.stringify({ test: 2 }));
     writeTestFile(path.join(backupDir, 'backup3.json'), JSON.stringify({ test: 3 }));
 
-    const backups = listBackups(backupDir);
+    const backups = await listBackups(backupDir);
 
     expect(backups.length).toBe(3);
   });
 
-  it('should return empty list when no backups', () => {
+  it('should return empty list when no backups', async () => {
     const emptyBackupDir = path.join(tempDir, 'empty-backups');
     fs.mkdirSync(emptyBackupDir, { recursive: true });
 
-    const backups = listBackups(emptyBackupDir);
+    const backups = await listBackups(emptyBackupDir);
 
     expect(backups.length).toBe(0);
   });

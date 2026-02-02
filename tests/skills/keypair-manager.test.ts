@@ -122,7 +122,7 @@ describe('Keypair Manager Skill - List Command', () => {
       JSON.stringify({ test: 'backup2' })
     );
 
-    const backups = listBackups(backupDir);
+    const backups = await listBackups(backupDir);
 
     expect(backups.length).toBeGreaterThan(0);
   });
@@ -142,7 +142,7 @@ describe('Keypair Manager Skill - List Command', () => {
     const emptyBackupDir = path.join(tempDir, 'empty-backups');
     fs.mkdirSync(emptyBackupDir, { recursive: true });
 
-    const backups = listBackups(emptyBackupDir);
+    const backups = await listBackups(emptyBackupDir);
 
     expect(backups.length).toBe(0);
   });
@@ -311,11 +311,12 @@ describe('Keypair Manager Skill - Info Command', () => {
     cleanupTestFiles([tempDir]);
   });
 
-  it('should call getKeypairInfo()', () => {
+  it('should call getKeypairInfo()', async () => {
     const credentialsPath = path.join(tempDir, 'keypair.json');
     writeTestFile(credentialsPath, JSON.stringify(testKeypair.data));
 
-    const info = getKeypairInfo(credentialsPath);
+    const info = await getKeypairInfo(credentialsPath);
+    expect(info).not.toBeNull();
 
     expect(info).toHaveProperty('publicKey');
     expect(info.publicKey).toBe(testKeypair.data.publicKey);
@@ -339,12 +340,13 @@ describe('Keypair Manager Skill - Info Command', () => {
     output.restore();
   });
 
-  it('should not display secret key', () => {
+  it('should not display secret key', async () => {
     const output = mockConsoleOutput();
     const credentialsPath = path.join(tempDir, 'keypair.json');
     writeTestFile(credentialsPath, JSON.stringify(testKeypair.data));
 
-    const info = getKeypairInfo(credentialsPath);
+    const info = await getKeypairInfo(credentialsPath);
+    expect(info).not.toBeNull();
 
     console.log(`   Public Key: ${info.publicKey}`);
 
