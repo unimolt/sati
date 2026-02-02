@@ -8,6 +8,7 @@
 
 import * as fs from 'fs';
 import { Connection, Keypair, LAMPORTS_PER_SOL, clusterApiUrl } from '@solana/web3.js';
+import { createKeyPairSignerFromBytes } from '@solana/kit';
 import { Sati } from '@cascade-fyi/sati-sdk';
 import { loadKeypair } from '../utils/keypair-validation.js';
 import { keypairExists } from '../utils/keypair-backup.js';
@@ -157,17 +158,20 @@ async function registerAgent(
     // Initialize SATI client
     const sati = new Sati({ network: network as 'mainnet' | 'devnet' });
 
-    // Prepare metadata
-    const metadata = config.additionalMetadata?.map(([key, value]) => [
+    // Convert Keypair to KeyPairSigner (required by SATI SDK)
+    const payer = await createKeyPairSignerFromBytes(keypair.secretKey);
+
+    // Prepare metadata (SDK expects objects with key/value properties)
+    const metadata = config.additionalMetadata?.map(([key, value]) => ({
       key,
-      value === 'solana:[publicKey]' ? `solana:${keypair.publicKey.toString()}` : value,
-    ]) || [];
+      value: value === 'solana:[publicKey]' ? `solana:${keypair.publicKey.toString()}` : value,
+    })) || [];
 
     console.log('⏳ Submitting registration transaction...');
 
     // Register
     const result = await sati.registerAgent({
-      payer: keypair,
+      payer,
       name: config.agentName,
       uri: config.uri,
       additionalMetadata: metadata,
@@ -176,7 +180,7 @@ async function registerAgent(
     console.log('\n✅ Registration successful!');
     console.log(`   Mint: ${result.mint.toString()}`);
     console.log(`   Member Number: ${result.memberNumber}`);
-    console.log(`   TX Signature: ${result.txSignature}\n`);
+    console.log(`   TX Signature: ${result.signature}\n`);
 
     // Save result
     const resultData = {
@@ -186,7 +190,7 @@ async function registerAgent(
       publicKey: keypair.publicKey.toString(),
       network,
       registeredAt: new Date().toISOString(),
-      txSignature: result.txSignature,
+      signature: result.signature,
     };
 
     fs.writeFileSync(RESULT_PATH, JSON.stringify(resultData, null, 2), {

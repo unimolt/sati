@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "dev": "ts-node src/register.ts",
-    "register": "node dist/register.js",
-    "register:devnet": "SOLANA_NETWORK=devnet node dist/register.js",
+    "dev": "ts-node src/skills/sati-register.ts",
+    "register": "ts-node src/skills/sati-register.ts",
+    "register:devnet": "ts-node src/skills/sati-register.ts -- --network devnet",
     "generate-keypair": "ts-node src/generate-keypair.ts",
     "check-status": "ts-node src/check-status.ts",
     "keypair:backup": "ts-node src/cli/keypair.ts backup",
